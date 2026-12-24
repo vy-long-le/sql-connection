@@ -1,6 +1,6 @@
 -- =====================================================================
 -- SHEET 8 ("Sheet8"): sample data for Like, Rating and Share, and queries that avoid duplicated scores when joining several tables
--- Server: MySQL 8.4. Schema: db_ban_hang_ai. Needs db_ban_hang_ai-data.sql already loaded
+-- Server: MySQL 8.4. Schema: db_ban_hang_ai. Needs 02_seed.sql already loaded
 -- (it already loads the sheet's sample likes 100001-100012, ratings 50001-50010, shares 30001-30008 and the 11 comments 60001-60011).
 -- Run ONE statement at a time with Ctrl+Enter, or select a statement and run the selection.
 -- Do not use Format first (the editor can send a wrong slice of text after formatting).
@@ -41,7 +41,7 @@ ORDER BY sp.ma_sp;
 -- 1. Thêm dữ liệu mẫu Like (Sheet B24-B47)
 --    Requirement: 8 likes on iPhone 16 (product 1), 3 on Samsung S24 (product 2), 1 on Laptop XYZ (product 10).
 --    Returns: the 12 sample likes (ids 100001 to 100012) counted per product. Expect 8, 3, 1.
---    Already loaded by db_ban_hang_ai-data.sql. The sheet's INSERT, in MySQL form (do NOT run it again, the ids exist):
+--    Already loaded by 02_seed.sql. The sheet's INSERT, in MySQL form (do NOT run it again, the ids exist):
 --      INSERT INTO product_like VALUES (100001,1,1,NOW()), (100002,2,1,NOW()), ... (100012,12,10,NOW());
 -- =====================================================================
 SELECT ma_sp, COUNT(*) AS sample_likes

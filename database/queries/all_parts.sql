@@ -1,6 +1,6 @@
 -- =====================================================================
 -- AI RECOMMENDATION - QUERIES FOR YOUR SCHEMA (db_ban_hang_ai), MariaDB 10.4 / MySQL 8
--- Run ai-01-data.sql first. Then run ONE query at a time (Ctrl+Enter),
+-- Run 02_seed.sql first. Then run ONE query at a time (Ctrl+Enter),
 -- or select a block that starts with its SET line and run it with Ctrl+Shift+Enter.
 -- Each block sets its own variables (@ma_kh, @ma_sp), so no block depends on another.
 -- Changes from SQL Server: TOP n -> LIMIT n | DECLARE @x -> SET @x | ISNULL -> COALESCE
@@ -277,7 +277,7 @@ SELECT * FROM vw_top_rating  ORDER BY avg_rating DESC LIMIT 10;
 SELECT * FROM vw_trending    ORDER BY views DESC LIMIT 10;
 
 -- =====================================================================
--- PART F. SENTIMENT (tables comment_sentiment / sentiment_keyword / product_insight come from ai-01-data.sql)
+-- PART F. SENTIMENT (tables comment_sentiment / sentiment_keyword / product_insight come from 02_seed.sql)
 -- =====================================================================
 
 -- F1. Every comment with its score

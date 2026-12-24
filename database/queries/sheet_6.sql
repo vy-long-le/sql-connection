@@ -1,6 +1,6 @@
 -- =====================================================================
 -- SHEET 6 ("6- tạo bảng va du lieu vè phan "): create the tables and data for the sentiment + recommendation demo
--- Server: MySQL 8.4. Schema: db_ban_hang_ai. Needs db_ban_hang_ai-data.sql already loaded
+-- Server: MySQL 8.4. Schema: db_ban_hang_ai. Needs 02_seed.sql already loaded
 -- (it already creates product_share, sentiment_keyword, comment_sentiment, product_insight and fills them).
 -- Run ONE statement at a time with Ctrl+Enter, or select a statement and run the selection.
 -- Do not use Format first (the editor can send a wrong slice of text after formatting).
@@ -99,7 +99,7 @@ FROM comment_sentiment
 GROUP BY sentiment_label
 ORDER BY comments DESC;
 
--- Reference only, do NOT run (it is how comment_sentiment was filled, in db_ban_hang_ai-data.sql):
+-- Reference only, do NOT run (it is how comment_sentiment was filled, in 02_seed.sql):
 --   INSERT INTO comment_sentiment (comment_id, sentiment_score, sentiment_label, extracted_keyword)
 --   SELECT c.comment_id, COALESCE(m.weight, 0), COALESCE(m.category, 'Neutral'), m.keyword_text
 --   FROM comment c

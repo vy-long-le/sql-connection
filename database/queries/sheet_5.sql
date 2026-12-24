@@ -1,6 +1,6 @@
 -- =====================================================================
 -- SHEET 5 ("5_Phan tich cam xuc"): Sentiment Analysis for Recommendation System
--- Server: MySQL 8.4. Schema: db_ban_hang_ai. Needs db_ban_hang_ai-data.sql already loaded.
+-- Server: MySQL 8.4. Schema: db_ban_hang_ai. Needs 02_seed.sql already loaded.
 -- Run ONE statement at a time with Ctrl+Enter (a SET line and its query together with Ctrl+Shift+Enter).
 -- Titles are the sheet's own. "Sheet B101-B166" = the cell range in the xlsx.
 -- The sheet is written in T-SQL. Converted: N'..' -> '..', TOP n -> LIMIT n, CommentID -> comment_id,

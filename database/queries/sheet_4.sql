@@ -1,6 +1,6 @@
 -- =====================================================================
 -- SHEET 4 ("4_ca nhan hoa"): Tạo truy vấn gợi ý sản phẩm cá nhân hóa (Personalized Recommendation)
--- Server: MySQL 8.4. Schema: db_ban_hang_ai. Needs db_ban_hang_ai-data.sql already loaded.
+-- Server: MySQL 8.4. Schema: db_ban_hang_ai. Needs 02_seed.sql already loaded.
 -- Run ONE statement at a time with Ctrl+Enter (the SET line and its query together with Ctrl+Shift+Enter).
 -- Titles are the sheet's own. "Sheet B20-B69" = the cell range in the xlsx.
 -- The sheet is written in T-SQL (SQL Server). Converted here: TOP n -> LIMIT n, ISNULL -> COALESCE,
