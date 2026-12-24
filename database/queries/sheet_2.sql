@@ -1,6 +1,6 @@
 -- =====================================================================
 -- SHEET 2 ONLY (Recommendation): the 8 recommendation types, SELECT queries only
--- Needs ai-01-data.sql already loaded. Run one block at a time (Ctrl+Enter).
+-- Needs 02_seed.sql already loaded. Run one block at a time (Ctrl+Enter).
 -- =====================================================================
 USE db_ban_hang_ai;
 

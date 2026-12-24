@@ -1,6 +1,6 @@
 -- =====================================================================
 -- SHEET 3 ("3-de xuat AI"): the 10 recommendation types + data check
--- Server: MySQL 8.4. Schema: db_ban_hang_ai. Needs db_ban_hang_ai-data.sql already loaded.
+-- Server: MySQL 8.4. Schema: db_ban_hang_ai. Needs 02_seed.sql already loaded.
 -- How to run: ONE statement at a time with Ctrl+Enter (the SET line and its query together
 -- with Ctrl+Shift+Enter). Each block sets its own variables, so no block depends on another.
 -- Titles below are the sheet's own titles. "Sheet B54-B64" = the cell range in the xlsx.

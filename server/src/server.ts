@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { productRoutes } from "./routes/product.route.js";
 
 const PORT = 3000;
-const publicDir = fileURLToPath(new URL("../public", import.meta.url));
+const publicDir = fileURLToPath(new URL("../../client/dist", import.meta.url));
 const contentTypes: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
