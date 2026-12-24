@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechStore AI - Cửa hàng công nghệ</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/">Tech<span>Store</span> AI</a>
+        <nav class="nav">
+          <a href="#danh-sach-san-pham" class="active">Sản phẩm</a>
+          <a href="#xu-huong">Xu hướng</a>
+          <a href="#san-pham-ca-nhan-hoa">Gợi ý cho bạn</a>
+        </nav>
+        <input
+          id="search"
+          class="search"
+          type="search"
+          placeholder="Tìm điện thoại, laptop, tai nghe..."
+          aria-label="Tìm sản phẩm"
+        />
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <h1>Công nghệ chính hãng, gợi ý thông minh</h1>
+        <p>
+          Điện thoại, laptop, tai nghe và phụ kiện, được AI gợi ý theo nhu cầu
+          của bạn.
+        </p>
+      </div>
+    </section>
+
+    <main class="container">
+      <div class="section-head">
+        <h2 id="xu-huong">Sản phẩm nổi bật</h2>
+      </div>
+      <div id="product-list-trending" class="product-grid"></div>
+
+      <div class="section-head">
+        <h2 id="san-pham-ca-nhan-hoa">Sản phẩm cá nhân hóa</h2>
+      </div>
+      <div id="product-personalized" class="product-grid"></div>
+
+      <div class="section-head">
+        <h2 id="danh-sach-san-pham">Danh sách sản phẩm</h2>
+        <span id="count" class="count"></span>
+      </div>
+      <p id="status" class="status">Đang tải sản phẩm...</p>
+      <div id="product-list" class="product-grid"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          &copy; 2026 TechStore AI. Dữ liệu từ cơ sở dữ liệu db_ban_hang_ai.
+        </p>
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

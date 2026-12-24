@@ -1,0 +1,42 @@
+import { ServerResponse, IncomingMessage } from "node:http";
+import {
+  findAll,
+  listTrendingProducts,
+  personalizedProducts,
+} from "../repositories/product.repository.js";
+
+export async function getProducts(
+  req: IncomingMessage,
+  res: ServerResponse,
+): Promise<void> {
+  const products = await findAll(20);
+  res.writeHead(200, {
+    "content-type": "application/json; charset=utf-8",
+  });
+  res.end(JSON.stringify(products));
+}
+
+export async function getTrendingProducts(
+  req: IncomingMessage,
+  res: ServerResponse,
+) {
+  const products = await listTrendingProducts(14);
+  res.writeHead(200, {
+    "content-type": "application/json; charset=utf-8",
+  });
+  res.end(JSON.stringify(products));
+}
+
+export async function getPersonalizedProducts(
+  req: IncomingMessage,
+  res: ServerResponse,
+  userId: number,
+) {
+  if (userId) {
+    const products = await personalizedProducts(userId);
+    res.writeHead(200, {
+      "content-type": "application/json; charset=utf-8",
+    });
+    res.end(JSON.stringify(products));
+  }
+}

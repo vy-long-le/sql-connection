@@ -1,0 +1,9 @@
+import type { RowDataPacket } from "mysql2/promise";
+
+export interface Product extends RowDataPacket {
+  ma_sp: number;
+  ten_sp: string | null;
+  thuong_hieu: string | null;
+  gia: number | null;
+  tong_ban_tuan?: number | null;
+}
