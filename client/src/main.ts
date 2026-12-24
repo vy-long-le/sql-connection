@@ -121,8 +121,13 @@ function priceRangeChart() {
 
   if (Chart.getChart(canvas)) Chart.getChart(canvas)?.destroy();
 
-  const names: string[] = ["Below 5", "From 5 to 15", "Above 15"];
-  const counts: number[] = [5, 15, 16];
+  const names: string[] = [
+    "Below 5 mil",
+    "From 5 to 15 mil",
+    "Above 15 mil",
+    "Above 50 mil",
+  ];
+  const counts: number[] = [5, 15, 16, 50];
 
   new Chart(canvas, {
     type: "bar",
@@ -153,7 +158,6 @@ function priceRangeChart() {
   });
 
   statusEl.hidden = true;
-  return;
 }
 
 priceRangeChart();
