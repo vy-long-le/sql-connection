@@ -1,0 +1,21 @@
+name: Docs / Chore task
+description: Công việc tài liệu, dọn dẹp hoặc cấu hình, không thêm tính năng
+title: "docs: "
+labels: ["documentation"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Cần làm gì và vì sao?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] 
+    validations:
+      required: true

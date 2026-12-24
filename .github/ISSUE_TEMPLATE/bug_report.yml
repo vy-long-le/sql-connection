@@ -1,0 +1,41 @@
+name: Bug report
+description: Báo một hành vi sai cần sửa
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Chuyện gì đã xảy ra, và hành vi đúng mong muốn là gì?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Mở trang '...'
+        2. Bấm vào '...'
+        3. Thấy lỗi xảy ra
+    validations:
+      required: true
+
+  - type: input
+    id: area
+    attributes:
+      label: Area (optional)
+      description: Thành phần hoặc tính năng bị ảnh hưởng, ví dụ login, search, API.
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment (optional)
+      description: Hệ điều hành, trình duyệt, nhánh đang chạy.
+
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Screenshots / logs
+      description: Đính kèm ảnh hoặc log nếu có.

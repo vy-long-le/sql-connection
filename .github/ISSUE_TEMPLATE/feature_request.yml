@@ -1,0 +1,36 @@
+name: Feature request
+description: Đề xuất tính năng mới hoặc cải tiến
+title: "feat: "
+labels: ["feature"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Bối cảnh, mục đích và phạm vi. Làm gì, để làm gì?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Điều kiện để xác nhận hoàn thành. Mỗi dòng một điều kiện kiểm tra được.
+      placeholder: |
+        - [ ] Tìm theo từ khóa
+        - [ ] Không phân biệt hoa/thường
+        - [ ] Hoạt động trên mobile
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Gợi ý kỹ thuật, ràng buộc, liên kết liên quan.
+
+  - type: input
+    id: area
+    attributes:
+      label: Area (optional)
+      description: Thành phần hoặc tính năng bị ảnh hưởng.

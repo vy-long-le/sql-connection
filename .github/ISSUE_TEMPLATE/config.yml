@@ -1,0 +1,6 @@
+# false = people must pick a template (Bug / Feature / Docs). Set true to allow free-form issues.
+blank_issues_enabled: false
+# contact_links:
+#   - name: Hỏi đáp chung
+#     url: https://github.com/OWNER/REPO/discussions
+#     about: Câu hỏi không phải bug hoặc tính năng
