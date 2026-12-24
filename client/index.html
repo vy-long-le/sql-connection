@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TechStore AI - Cửa hàng công nghệ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap"
+    />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
@@ -11,7 +17,8 @@
       <div class="container header-inner">
         <a class="logo" href="/">Tech<span>Store</span> AI</a>
         <nav class="nav">
-          <a href="#danh-sach-san-pham" class="active">Sản phẩm</a>
+          <a href="#thong-ke" class="active">Thống kê</a>
+          <a href="#danh-sach-san-pham">Sản phẩm</a>
           <a href="#xu-huong">Xu hướng</a>
           <a href="#san-pham-ca-nhan-hoa">Gợi ý cho bạn</a>
         </nav>
@@ -27,15 +34,120 @@
 
     <section class="hero">
       <div class="container">
-        <h1>Công nghệ chính hãng, gợi ý thông minh</h1>
-        <p>
-          Điện thoại, laptop, tai nghe và phụ kiện, được AI gợi ý theo nhu cầu
-          của bạn.
-        </p>
+        <h1>Hàng nào đang chạy?</h1>
       </div>
     </section>
 
     <main class="container">
+      <section class="stats" aria-labelledby="thong-ke">
+        <div class="section-head">
+          <h2 id="thong-ke">Thống kê bán hàng</h2>
+        </div>
+        <div class="chart-grid">
+          <article class="chart-card chart-card-tall">
+            <div>
+              <h3>Sản phẩm bán chạy</h3>
+              <p class="chart-sub">Xếp theo số lượng đã bán</p>
+            </div>
+            <label class="chart-field">
+              Số sản phẩm
+              <input
+                id="best-limit"
+                type="number"
+                min="1"
+                max="50"
+                value="10"
+              />
+            </label>
+            <div class="chart-box">
+              <canvas
+                id="chart-best-sellers"
+                role="img"
+                aria-label="Biểu đồ sản phẩm bán chạy"
+              ></canvas>
+            </div>
+            <p id="best-status" class="chart-status" role="status">
+              Chưa có dữ liệu.
+            </p>
+          </article>
+          <article class="chart-card">
+            <div>
+              <h3>Doanh thu theo danh mục</h3>
+              <p class="chart-sub">Danh mục nào mang lại nhiều nhất</p>
+            </div>
+            <div class="chart-box chart-box-category">
+              <canvas
+                id="chart-category"
+                role="img"
+                aria-label="Biểu đồ doanh thu theo danh mục"
+              ></canvas>
+            </div>
+            <p id="category-status" class="chart-status" role="status">
+              Chưa có dữ liệu.
+            </p>
+          </article>
+          <article class="chart-card">
+            <div>
+              <h3>Phân khúc khách hàng</h3>
+              <p class="chart-sub">Số khách trong từng nhóm</p>
+            </div>
+            <div class="chart-box chart-box-segments">
+              <canvas
+                id="chart-segments"
+                role="img"
+                aria-label="Biểu đồ phân khúc khách hàng"
+              ></canvas>
+            </div>
+            <p id="segments-status" class="chart-status" role="status">
+              Chưa có dữ liệu.
+            </p>
+          </article>
+          <article class="chart-card chart-card-wide">
+            <div>
+              <h3>Doanh thu theo tháng</h3>
+              <p class="chart-sub">Xu hướng doanh thu qua các tháng</p>
+            </div>
+            <div class="chart-box chart-box-month">
+              <canvas
+                id="chart-month"
+                role="img"
+                aria-label="Biểu đồ doanh thu theo tháng"
+              ></canvas>
+            </div>
+            <p id="month-status" class="chart-status" role="status">
+              Chưa có dữ liệu.
+            </p>
+          </article>
+          <article class="chart-card chart-card-wide">
+            <div>
+              <h3>Thường được mua cùng</h3>
+              <p class="chart-sub">Chọn một sản phẩm để xem món hay mua kèm</p>
+            </div>
+            <label class="chart-field chart-field-wide">
+              Sản phẩm
+              <select id="pair-product">
+                <option value="">Chọn sản phẩm...</option>
+              </select>
+            </label>
+            <div class="table-wrap">
+              <table class="pair-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Mua kèm</th>
+                    <th scope="col">Độ tin cậy</th>
+                    <th scope="col">Lift</th>
+                  </tr>
+                </thead>
+                <tbody id="pair-rows"></tbody>
+              </table>
+            </div>
+            <p id="pair-status" class="chart-status" role="status">
+              Chọn một sản phẩm để xem kết quả.
+            </p>
+          </article>
+        </div>
+      </section>
+
       <div class="section-head">
         <h2 id="xu-huong">Sản phẩm nổi bật</h2>
       </div>
@@ -62,6 +174,6 @@
       </div>
     </footer>
 
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
