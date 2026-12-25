@@ -1,0 +1,7 @@
+export interface Product {
+  ma_sp: number;
+  ten_sp: string | null;
+  thuong_hieu: string | null;
+  gia: number | null;
+  tong_ban_tuan?: number | null;
+}

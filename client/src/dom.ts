@@ -1,0 +1,26 @@
+function getElementById<T extends HTMLElement = HTMLElement>(id: string): T {
+  const element = document.querySelector<T>(`#${id}`);
+
+  if (!element) throw new Error(`Can not get element with id ${id}`);
+
+  return element;
+}
+
+const statusEl = getElementById("status");
+const countEl = getElementById("count");
+const listEl = getElementById("product-list");
+const trendingListEl = getElementById("product-list-trending");
+const personalizedListEl = getElementById("product-personalized");
+const priceRangeChartEl =
+  getElementById<HTMLCanvasElement>("chart-best-sellers");
+const priceRangeStatusEl = getElementById("best-status");
+
+export const domMap = {
+  status: statusEl,
+  count: countEl,
+  "product-list": listEl,
+  "product-list-trending": trendingListEl,
+  "product-personalized": personalizedListEl,
+  "chart-best-sellers": priceRangeChartEl,
+  "best-status": priceRangeStatusEl,
+} as const satisfies Record<string, HTMLElement>;
