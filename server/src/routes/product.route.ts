@@ -3,6 +3,7 @@ import {
   getProducts,
   getTrendingProducts,
   getPersonalizedProducts,
+  getBestSellers,
 } from "../controllers/product.controller.js";
 
 export async function productRoutes(
@@ -31,6 +32,11 @@ export async function productRoutes(
     }
 
     await getPersonalizedProducts(req, res, userId);
+    return true;
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/best-sellers") {
+    await getBestSellers(req, res);
     return true;
   }
 

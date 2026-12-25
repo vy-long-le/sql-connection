@@ -3,6 +3,7 @@ import {
   findAll,
   listTrendingProducts,
   personalizedProducts,
+  bestSellerProducts,
 } from "../repositories/product.repository.js";
 
 export async function getProducts(
@@ -40,3 +41,25 @@ export async function getPersonalizedProducts(
     res.end(JSON.stringify(products));
   }
 }
+
+export async function getBestSellers(
+  req: IncomingMessage,
+  res: ServerResponse,
+) {
+  const products = await bestSellerProducts();
+  res.writeHead(200, {
+    "content-type": "application/json; charset=utf-8",
+  });
+  res.end(JSON.stringify(products));
+}
+
+// async function sendReq<T, X>(
+//   req: IncomingMessage,
+//   res: ServerResponse,
+//   callback: () => X,
+//   param?: T,
+// ) {
+//   if (param) {
+//     const products = await callback();
+//   }
+// }
