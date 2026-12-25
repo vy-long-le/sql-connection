@@ -1,0 +1,32 @@
+import type { Product } from "../types/product.types";
+
+export async function fetchProducts(): Promise<Product[]> {
+  const response = await fetch("/api/products");
+  if (!response.ok) {
+    throw new Error(`Server answered ${response.status}`);
+  }
+  const products: Product[] = await response.json();
+  return products;
+}
+
+export async function fetchTrendingProducts(): Promise<Product[]> {
+  const response = await fetch("/api/trending-products");
+  if (!response.ok) {
+    throw new Error(`Server answered ${response.status}`);
+  }
+  const products: Product[] = await response.json();
+  return products;
+}
+
+export async function fetchPersonalizedProducts(
+  userId: number,
+): Promise<Product[]> {
+  const response = await fetch(
+    `/api/personalized-products?user_id=${encodeURIComponent(userId)}`,
+  );
+  if (!response.ok) {
+    throw new Error(`Server answered ${response.status}`);
+  }
+  const products: Product[] = await response.json();
+  return products;
+}
