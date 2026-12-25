@@ -5,3 +5,8 @@ export interface Product {
   gia: number | null;
   tong_ban_tuan?: number | null;
 }
+
+export interface BestSeller {
+  ten_sp: string | null;
+  tong_ban: number;
+}

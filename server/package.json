@@ -5,13 +5,18 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc && node --env-file=.env dist/server.js",
-    "start": "node --env-file=.env dist/server.js"
+    "watch:build": "tsc --watch --preserveWatchOutput",
+    "watch:start": "node --watch --env-file=.env dist/server.js",
+    "start": "node --env-file=.env dist/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "mysql2": "^3.27.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.3",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

@@ -7,3 +7,8 @@ export interface Product extends RowDataPacket {
   gia: number | null;
   tong_ban_tuan?: number | null;
 }
+
+export interface BestSeller extends RowDataPacket {
+  ten_sp: string | null;
+  tong_ban: number;
+}

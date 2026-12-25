@@ -9,7 +9,10 @@
   "scripts": {
     "dev:client": "npm run dev -w client",
     "dev:server": "npm run dev -w server",
+    "watch:build": "npm run watch:build -w server",
+    "watch:server": "npm run watch:start -w server",
     "build": "npm run build -w server && npm run build -w client",
-    "start": "npm run start -w server"
+    "start": "npm run start -w server",
+    "test": "npm run test -w server"
   }
 }
