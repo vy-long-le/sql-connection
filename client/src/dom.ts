@@ -15,6 +15,9 @@ const priceRangeChartEl =
   getElementById<HTMLCanvasElement>("chart-best-sellers");
 const priceRangeStatusEl = getElementById("best-status");
 const bestLimitInp = getElementById<HTMLInputElement>("best-limit");
+const revenueByCategoryEl = getElementById<HTMLCanvasElement>("chart-category");
+const revenueByCategoryStatusEl =
+  getElementById<HTMLElement>("category-status");
 
 export const domMap = {
   status: statusEl,
@@ -25,4 +28,6 @@ export const domMap = {
   "chart-best-sellers": priceRangeChartEl,
   "best-status": priceRangeStatusEl,
   "best-limit": bestLimitInp,
+  "chart-category": revenueByCategoryEl,
+  "category-status": revenueByCategoryStatusEl,
 } as const satisfies Record<string, HTMLElement>;

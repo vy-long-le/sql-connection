@@ -10,3 +10,8 @@ export interface BestSeller {
   ten_sp: string | null;
   tong_ban: number;
 }
+
+export interface RevenueByCategory {
+  ten_dm: string | null;
+  doanh_thu: number;
+}

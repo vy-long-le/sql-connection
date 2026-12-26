@@ -4,6 +4,7 @@ import {
   listTrendingProducts,
   personalizedProducts,
   bestSellerProducts,
+  revenueByCategory,
 } from "../repositories/product.repository.js";
 
 export async function getProducts(
@@ -52,6 +53,17 @@ export async function getBestSellers(
     "content-type": "application/json; charset=utf-8",
   });
   res.end(JSON.stringify(products));
+}
+
+export async function getRevenueByCategory(
+  req: IncomingMessage,
+  res: ServerResponse,
+) {
+  const data = await revenueByCategory();
+  res.writeHead(200, {
+    "content-type": "application/json; charset=utf-8",
+  });
+  res.end(JSON.stringify(data));
 }
 
 // async function sendReq<T, X>(
