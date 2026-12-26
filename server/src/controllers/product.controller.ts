@@ -5,6 +5,7 @@ import {
   personalizedProducts,
   bestSellerProducts,
   revenueByCategory,
+  revenueByMonth,
 } from "../repositories/product.repository.js";
 
 export async function getProducts(
@@ -60,6 +61,17 @@ export async function getRevenueByCategory(
   res: ServerResponse,
 ) {
   const data = await revenueByCategory();
+  res.writeHead(200, {
+    "content-type": "application/json; charset=utf-8",
+  });
+  res.end(JSON.stringify(data));
+}
+
+export async function getRevenueByMonth(
+  req: IncomingMessage,
+  res: ServerResponse,
+) {
+  const data = await revenueByMonth();
   res.writeHead(200, {
     "content-type": "application/json; charset=utf-8",
   });

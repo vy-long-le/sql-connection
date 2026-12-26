@@ -17,3 +17,8 @@ export interface RevenueByCategory extends RowDataPacket {
   ten_dm: string | null;
   doanh_thu: number;
 }
+
+export interface RevenueByMonth extends RowDataPacket {
+  nam_thang: string;
+  doanh_thu: number;
+}

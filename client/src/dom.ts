@@ -18,6 +18,8 @@ const bestLimitInp = getElementById<HTMLInputElement>("best-limit");
 const revenueByCategoryEl = getElementById<HTMLCanvasElement>("chart-category");
 const revenueByCategoryStatusEl =
   getElementById<HTMLElement>("category-status");
+const revenueByMonthEl = getElementById<HTMLCanvasElement>("chart-month");
+const revenueByMonthStatusEl = getElementById<HTMLElement>("month-status");
 
 export const domMap = {
   status: statusEl,
@@ -30,4 +32,6 @@ export const domMap = {
   "best-limit": bestLimitInp,
   "chart-category": revenueByCategoryEl,
   "category-status": revenueByCategoryStatusEl,
+  "chart-month": revenueByMonthEl,
+  "month-status": revenueByMonthStatusEl,
 } as const satisfies Record<string, HTMLElement>;

@@ -1,13 +1,11 @@
-import { bestSellersChart } from "./charts/best-sellers";
-import { revenueByCategoryChart } from "./charts/revenue-by-category";
 import { productsInit } from "./products/load.products";
+import { chartsInit, chartMap } from "./charts/index";
 import { domMap } from "./dom";
 
 localStorage.setItem("user_id", String(100));
 
-bestSellersChart();
-revenueByCategoryChart();
+await chartsInit();
 await productsInit();
 
 const limitInp = domMap["best-limit"];
-limitInp.addEventListener("change", () => bestSellersChart());
+limitInp.addEventListener("change", () => chartMap["best-sellers"]());

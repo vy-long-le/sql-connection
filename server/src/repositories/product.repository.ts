@@ -3,6 +3,7 @@ import type {
   Product,
   BestSeller,
   RevenueByCategory,
+  RevenueByMonth,
 } from "../models/product.model.js";
 
 export async function findAll(limit: number) {
@@ -98,6 +99,17 @@ export async function revenueByCategory() {
     GROUP BY dm.ma_dm, dm.ten_dm
     ORDER BY doanh_thu DESC`,
   );
+
+  return rows;
+}
+
+export async function revenueByMonth() {
+  const [rows] = await pool.query<RevenueByMonth[]>(`
+    SELECT DATE_FORMAT(hd.ngay_mua, '%Y-%m') AS nam_thang, SUM(ct.DonGia * ct.SoLuong) AS doanh_thu
+    FROM chi_tiet_hoa_don ct
+    JOIN hoa_don hd ON hd.ma_hd = ct.MaHD
+    GROUP BY nam_thang
+    ORDER BY nam_thang ASC`);
 
   return rows;
 }
