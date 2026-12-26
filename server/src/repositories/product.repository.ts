@@ -67,16 +67,18 @@ export async function personalizedProducts(id: number) {
   return rows;
 }
 
-export async function bestSellerProducts() {
-  const [rows] = await pool.query<BestSeller[]>(`
+export async function bestSellerProducts(limit: number) {
+  const [rows] = await pool.query<BestSeller[]>(
+    `
     SELECT sp.ten_sp, SUM(ct.SoLuong) AS tong_ban
     FROM hoa_don hd
     JOIN chi_tiet_hoa_don ct ON ct.MaHD = hd.ma_hd
     JOIN san_pham sp ON sp.ma_sp = ct.MaSP
     GROUP BY sp.ma_sp, sp.ten_sp
     ORDER BY tong_ban DESC
-    LIMIT 10;
-    `);
+    LIMIT ?`,
+    [limit],
+  );
 
   return rows;
 }

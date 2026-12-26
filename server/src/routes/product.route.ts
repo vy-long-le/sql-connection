@@ -36,9 +36,34 @@ export async function productRoutes(
   }
 
   if (req.method === "GET" && url.pathname === "/api/best-sellers") {
-    await getBestSellers(req, res);
+    const rawLimit = url.searchParams.get("limit");
+    const limit = validateLimit(rawLimit);
+    if (!limit) {
+      res.writeHead(400);
+      res.end("Valid limit required");
+      return true;
+    }
+    await getBestSellers(req, res, limit);
     return true;
   }
 
   return false;
+}
+
+function validateLimit(n: string | null): number | undefined {
+  if (n === null) {
+    return 10;
+  }
+
+  const limit = Number(n);
+
+  if (!Number.isSafeInteger(limit)) {
+    return;
+  }
+
+  if (limit < 1 || limit > 50) {
+    return;
+  }
+
+  return limit;
 }

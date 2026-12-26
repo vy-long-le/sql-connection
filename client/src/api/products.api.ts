@@ -31,8 +31,10 @@ export async function fetchPersonalizedProducts(
   return products;
 }
 
-export async function fetchBestSellers(): Promise<BestSeller[]> {
-  const response = await fetch("/api/best-sellers");
+export async function fetchBestSellers(
+  limit: string | null,
+): Promise<BestSeller[]> {
+  const response = await fetch(`/api/best-sellers?limit=${limit}`);
   if (!response.ok) throw new Error(`Server answered ${response.status}`);
 
   const products: BestSeller[] = await response.json();

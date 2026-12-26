@@ -14,6 +14,7 @@ const personalizedListEl = getElementById("product-personalized");
 const priceRangeChartEl =
   getElementById<HTMLCanvasElement>("chart-best-sellers");
 const priceRangeStatusEl = getElementById("best-status");
+const bestLimitInp = getElementById<HTMLInputElement>("best-limit");
 
 export const domMap = {
   status: statusEl,
@@ -23,4 +24,5 @@ export const domMap = {
   "product-personalized": personalizedListEl,
   "chart-best-sellers": priceRangeChartEl,
   "best-status": priceRangeStatusEl,
+  "best-limit": bestLimitInp,
 } as const satisfies Record<string, HTMLElement>;
