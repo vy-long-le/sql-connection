@@ -5,9 +5,11 @@ import { fetchBestSellers } from "../api/products.api";
 export async function bestSellersChart() {
   const canvasEl = domMap["chart-best-sellers"];
   const statusEl = domMap["best-status"];
+  const limitInp = domMap["best-limit"];
 
   try {
-    const rows = await fetchBestSellers();
+    const limit = limitInp.value;
+    const rows = await fetchBestSellers(limit);
     const names: (string | null)[] = rows.map((row) => row.ten_sp);
     const counts: number[] = rows.map((row) => row.tong_ban);
 

@@ -45,8 +45,9 @@ export async function getPersonalizedProducts(
 export async function getBestSellers(
   req: IncomingMessage,
   res: ServerResponse,
+  limit: number,
 ) {
-  const products = await bestSellerProducts();
+  const products = await bestSellerProducts(limit);
   res.writeHead(200, {
     "content-type": "application/json; charset=utf-8",
   });
