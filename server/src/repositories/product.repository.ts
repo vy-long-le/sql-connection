@@ -1,5 +1,9 @@
 import { pool } from "../config/database.js";
-import type { Product, BestSeller } from "../models/product.model.js";
+import type {
+  Product,
+  BestSeller,
+  RevenueByCategory,
+} from "../models/product.model.js";
 
 export async function findAll(limit: number) {
   const [rows] = await pool.query<Product[]>(
@@ -78,6 +82,21 @@ export async function bestSellerProducts(limit: number) {
     ORDER BY tong_ban DESC
     LIMIT ?`,
     [limit],
+  );
+
+  return rows;
+}
+
+export async function revenueByCategory() {
+  const [rows] = await pool.query<RevenueByCategory[]>(
+    `
+    SELECT dm.ten_dm, SUM(ct.DonGia * ct.SoLuong) AS doanh_thu
+    FROM chi_tiet_hoa_don ct
+    JOIN san_pham sp ON ct.MaSP = sp.ma_sp
+    JOIN danh_muc dm ON dm.ma_dm = sp.ma_dm
+    JOIN hoa_don hd ON hd.ma_hd = ct.MaHD
+    GROUP BY dm.ma_dm, dm.ten_dm
+    ORDER BY doanh_thu DESC`,
   );
 
   return rows;

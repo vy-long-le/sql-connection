@@ -12,3 +12,8 @@ export interface BestSeller extends RowDataPacket {
   ten_sp: string | null;
   tong_ban: number;
 }
+
+export interface RevenueByCategory extends RowDataPacket {
+  ten_dm: string | null;
+  doanh_thu: number;
+}

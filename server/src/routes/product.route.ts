@@ -4,6 +4,7 @@ import {
   getTrendingProducts,
   getPersonalizedProducts,
   getBestSellers,
+  getRevenueByCategory,
 } from "../controllers/product.controller.js";
 
 export async function productRoutes(
@@ -44,6 +45,11 @@ export async function productRoutes(
       return true;
     }
     await getBestSellers(req, res, limit);
+    return true;
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/revenue-by-category") {
+    await getRevenueByCategory(req, res);
     return true;
   }
 
