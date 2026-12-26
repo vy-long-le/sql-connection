@@ -15,3 +15,8 @@ export interface RevenueByCategory {
   ten_dm: string | null;
   doanh_thu: number;
 }
+
+export interface RevenueByMonth {
+  nam_thang: string;
+  doanh_thu: number;
+}
