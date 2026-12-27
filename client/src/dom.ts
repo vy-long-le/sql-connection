@@ -20,6 +20,9 @@ const revenueByCategoryStatusEl =
   getElementById<HTMLElement>("category-status");
 const revenueByMonthEl = getElementById<HTMLCanvasElement>("chart-month");
 const revenueByMonthStatusEl = getElementById<HTMLElement>("month-status");
+const customerSegmentCanvasEl =
+  getElementById<HTMLCanvasElement>("chart-segments");
+const customerSegmentStatusEl = getElementById<HTMLElement>("segments-status");
 
 export const domMap = {
   status: statusEl,
@@ -34,4 +37,6 @@ export const domMap = {
   "category-status": revenueByCategoryStatusEl,
   "chart-month": revenueByMonthEl,
   "month-status": revenueByMonthStatusEl,
+  "chart-segments": customerSegmentCanvasEl,
+  "segments-status": customerSegmentStatusEl,
 } as const satisfies Record<string, HTMLElement>;

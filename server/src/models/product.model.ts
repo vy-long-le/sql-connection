@@ -22,3 +22,16 @@ export interface RevenueByMonth extends RowDataPacket {
   nam_thang: string;
   doanh_thu: number;
 }
+
+export interface CustomerSegmentData extends RowDataPacket {
+  ma_kh: number;
+  luong_mua: number;
+  tong_gia_mua: number;
+}
+
+export interface CustomerSegment {
+  segment: Segment;
+  count: number;
+}
+
+export type Segment = "VIP" | "Regular" | "Occasional";

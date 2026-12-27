@@ -3,6 +3,7 @@ import type {
   BestSeller,
   RevenueByCategory,
   RevenueByMonth,
+  CustomerSegment,
 } from "../types/product.types";
 
 export async function fetchProducts(): Promise<Product[]> {
@@ -60,4 +61,12 @@ export async function fetchRevenueByMonth(): Promise<RevenueByMonth[]> {
 
   const revenues: RevenueByMonth[] = await response.json();
   return revenues;
+}
+
+export async function fetchCustomerSegment(): Promise<CustomerSegment[]> {
+  const response = await fetch(`/api/customer-segments`);
+  if (!response.ok) throw new Error(`Server answered ${response.status}`);
+
+  const results: CustomerSegment[] = await response.json();
+  return results;
 }

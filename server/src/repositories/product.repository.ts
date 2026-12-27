@@ -4,6 +4,7 @@ import type {
   BestSeller,
   RevenueByCategory,
   RevenueByMonth,
+  CustomerSegmentData,
 } from "../models/product.model.js";
 
 export async function findAll(limit: number) {
@@ -110,6 +111,22 @@ export async function revenueByMonth() {
     JOIN hoa_don hd ON hd.ma_hd = ct.MaHD
     GROUP BY nam_thang
     ORDER BY nam_thang ASC`);
+
+  return rows;
+}
+
+export async function customerSegmentData() {
+  const [rows] = await pool.query<CustomerSegmentData[]>(`
+    SELECT
+      hd.ma_kh,
+      COUNT(DISTINCT hd.ma_hd) AS luong_mua,
+      SUM(ct.DonGia * ct.SoLuong) AS tong_gia_mua
+    FROM hoa_don hd
+    JOIN chi_tiet_hoa_don ct ON hd.ma_hd = ct.MaHD
+    WHERE DATE_FORMAT(hd.ngay_mua, '%Y-%m-%d') BETWEEN '2026-11-01' AND '2026-11-30'
+    GROUP BY hd.ma_kh
+    ORDER BY tong_gia_mua DESC
+    `);
 
   return rows;
 }

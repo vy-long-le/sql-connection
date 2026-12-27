@@ -4,7 +4,7 @@ import { domMap } from "./dom";
 
 localStorage.setItem("user_id", String(100));
 
-await chartsInit();
+chartsInit();
 await productsInit();
 
 const limitInp = domMap["best-limit"];
