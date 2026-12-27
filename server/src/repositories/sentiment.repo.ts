@@ -3,6 +3,7 @@ import type {
   SentimentLabelData,
   PositiveKeywordData,
   ProductAverageSentiment,
+  RatingSentimentData,
 } from "../models/sentiment.model.js";
 
 export async function sentimentLabels() {
@@ -51,6 +52,25 @@ export async function productAvgSentimentWorst() {
       GROUP BY sp.ma_sp, sp.ten_sp
     ORDER BY avg_sentiment ASC
     LIMIT 5
+    `);
+
+  return rows;
+}
+
+export async function productRatingSentiment() {
+  const [rows] = await pool.query<RatingSentimentData[]>(`
+    WITH rs AS (SELECT ma_sp, AVG(so_sao) AS rating_score FROM rating GROUP BY ma_sp),
+      ss AS (SELECT c.ma_sp, AVG(cs.sentiment_score) AS sentiment_score
+      FROM comment c JOIN comment_sentiment cs ON cs.comment_id = c.comment_id
+      GROUP BY c.ma_sp)
+    SELECT sp.ma_sp, sp.ten_sp,
+      ROUND(rs.rating_score, 2)    AS rating_score,
+      ROUND(ss.sentiment_score, 3) AS sentiment_score
+    FROM san_pham sp
+      LEFT JOIN rs ON rs.ma_sp = sp.ma_sp
+      LEFT JOIN ss ON ss.ma_sp = sp.ma_sp
+    ORDER BY sp.ma_sp
+    LIMIT 20
     `);
 
   return rows;

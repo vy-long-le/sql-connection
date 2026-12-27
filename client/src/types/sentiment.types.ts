@@ -14,3 +14,9 @@ export interface ProductAverageSentiment {
   ten_sp: string | null;
   avg_sentiment: number;
 }
+
+export interface RatingSentimentData {
+  ten_sp: string | null;
+  rating_score: number | null;
+  sentiment_score: number | null;
+}

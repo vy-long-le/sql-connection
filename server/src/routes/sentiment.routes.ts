@@ -4,6 +4,7 @@ import {
   getPositiveKeywords,
   getProductAvgSentiment,
   getProductAvgSentimentWorst,
+  getProductRatingSentiment
 } from "../controllers/sentiment.controllers.js";
 
 export async function sentimentRoutes(
@@ -32,6 +33,11 @@ export async function sentimentRoutes(
     url.pathname === "/api/product-avg-sentiment-worst"
   ) {
     await getProductAvgSentimentWorst(req, res);
+    return true;
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/rating-sentiment") {
+    await getProductRatingSentiment(req, res);
     return true;
   }
 
