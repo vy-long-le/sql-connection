@@ -4,3 +4,8 @@ export interface SentimentLabelData {
 }
 
 export type SentimentLabel = "Positive" | "Neutral" | "Negative";
+
+export interface PositiveKeywordData {
+  extracted_keyword: string;
+  frequency: number;
+}

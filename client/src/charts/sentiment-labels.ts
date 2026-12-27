@@ -49,7 +49,7 @@ export async function sentimentLabelsChart() {
               label: (context) => {
                 const total = values.reduce((sum, n) => sum + n, 0);
                 const percent = ((context.parsed / total) * 100).toFixed(1);
-                return `${context.parsed} bình luận (${percent})`;
+                return `${context.parsed} bình luận (${percent}%)`;
               },
             },
           },
