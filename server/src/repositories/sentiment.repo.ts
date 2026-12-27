@@ -41,3 +41,17 @@ export async function productAvgSentiment() {
 
   return rows;
 }
+
+export async function productAvgSentimentWorst() {
+  const [rows] = await pool.query<ProductAverageSentiment[]>(`
+    SELECT sp.ma_sp, sp.ten_sp, ROUND(AVG(cs.sentiment_score), 3) AS avg_sentiment, COUNT(*) AS so_comment
+      FROM san_pham sp
+      JOIN comment c ON sp.ma_sp = c.ma_sp
+      JOIN comment_sentiment cs ON c.comment_id = cs.comment_id
+      GROUP BY sp.ma_sp, sp.ten_sp
+    ORDER BY avg_sentiment ASC
+    LIMIT 5
+    `);
+
+  return rows;
+}

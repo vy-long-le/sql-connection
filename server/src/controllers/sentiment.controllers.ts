@@ -3,6 +3,7 @@ import {
   sentimentLabels,
   positiveKeywords,
   productAvgSentiment,
+  productAvgSentimentWorst,
 } from "../repositories/sentiment.repo.js";
 import type {
   SentimentLabelData,
@@ -37,6 +38,17 @@ export async function getProductAvgSentiment(
   res: ServerResponse,
 ) {
   const results: ProductAverageSentiment[] = await productAvgSentiment();
+  res.writeHead(200, {
+    "content-type": "application/json; charset=utf-8",
+  });
+  res.end(JSON.stringify(results));
+}
+
+export async function getProductAvgSentimentWorst(
+  req: IncomingMessage,
+  res: ServerResponse,
+) {
+  const results: ProductAverageSentiment[] = await productAvgSentimentWorst();
   res.writeHead(200, {
     "content-type": "application/json; charset=utf-8",
   });

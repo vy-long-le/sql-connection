@@ -17,6 +17,8 @@ const productAvgSentimentCanvasEl = getElementById<HTMLCanvasElement>(
 const productAvgSentimentStatusEl = getElementById<HTMLElement>(
   "top-sentiment-status",
 );
+const bestWorstCanvasEl = getElementById<HTMLCanvasElement>("chart-best-worst");
+const bestWorstStatusEl = getElementById<HTMLElement>("best-worst-status");
 
 export const domMap = {
   "chart-sentiment-labels": sentimentLabelsChartEl,
@@ -25,4 +27,6 @@ export const domMap = {
   "praise-words-status": positiveKeywordsStatusEl,
   "chart-top-sentiment": productAvgSentimentCanvasEl,
   "top-sentiment-status": productAvgSentimentStatusEl,
+  "chart-best-worst": bestWorstCanvasEl,
+  "best-worst-status": bestWorstStatusEl,
 } as const satisfies Record<string, HTMLElement>;

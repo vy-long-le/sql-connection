@@ -36,3 +36,14 @@ export async function fetchProductAverageSentiment() {
   const data: ProductAverageSentiment[] = await response.json();
   return data;
 }
+
+export async function fetchProductAverageSentimentWorst() {
+  const response = await fetch("/api/product-avg-sentiment-worst");
+
+  if (!response.ok) {
+    throw new Error(`Server answered ${response.status}`);
+  }
+
+  const data: ProductAverageSentiment[] = await response.json();
+  return data;
+}
