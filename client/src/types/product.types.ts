@@ -20,3 +20,10 @@ export interface RevenueByMonth {
   nam_thang: string;
   doanh_thu: number;
 }
+
+export interface CustomerSegment {
+  segment: Segment;
+  count: number;
+}
+
+export type Segment = "VIP" | "Regular" | "Occasional";
