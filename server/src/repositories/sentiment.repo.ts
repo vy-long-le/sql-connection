@@ -2,6 +2,7 @@ import { pool } from "../config/database.js";
 import type {
   SentimentLabelData,
   PositiveKeywordData,
+  ProductAverageSentiment,
 } from "../models/sentiment.model.js";
 
 export async function sentimentLabels() {
@@ -22,6 +23,20 @@ export async function positiveKeywords() {
     WHERE sentiment_label = 'Positive'
     GROUP BY extracted_keyword
     ORDER BY frequency DESC
+    `);
+
+  return rows;
+}
+
+export async function productAvgSentiment() {
+  const [rows] = await pool.query<ProductAverageSentiment[]>(`
+    SELECT sp.ma_sp, sp.ten_sp, ROUND(AVG(cs.sentiment_score), 2) AS avg_sentiment, COUNT(*) AS comments
+      FROM san_pham sp
+      JOIN comment c            ON sp.ma_sp = c.ma_sp
+      JOIN comment_sentiment cs ON c.comment_id = cs.comment_id
+      GROUP BY sp.ma_sp, sp.ten_sp
+    ORDER BY avg_sentiment DESC, comments DESC
+    LIMIT 10
     `);
 
   return rows;

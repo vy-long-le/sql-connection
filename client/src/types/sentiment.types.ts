@@ -9,3 +9,8 @@ export interface PositiveKeywordData {
   extracted_keyword: string;
   frequency: number;
 }
+
+export interface ProductAverageSentiment {
+  ten_sp: string | null;
+  avg_sentiment: number;
+}

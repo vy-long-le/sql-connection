@@ -11,3 +11,8 @@ export interface PositiveKeywordData extends RowDataPacket {
   extracted_keyword: string;
   frequency: number;
 }
+
+export interface ProductAverageSentiment extends RowDataPacket {
+  ten_sp: string | null;
+  avg_sentiment: number;
+}

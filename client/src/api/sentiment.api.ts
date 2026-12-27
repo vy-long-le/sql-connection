@@ -1,7 +1,7 @@
 import type {
   SentimentLabelData,
-  SentimentLabel,
   PositiveKeywordData,
+  ProductAverageSentiment,
 } from "../types/sentiment.types";
 
 export async function fetchSentimentLabels(): Promise<SentimentLabelData[]> {
@@ -23,5 +23,16 @@ export async function fetchPositiveKeywords() {
   }
 
   const data: PositiveKeywordData[] = await response.json();
+  return data;
+}
+
+export async function fetchProductAverageSentiment() {
+  const response = await fetch("/api/product-avg-sentiment");
+
+  if (!response.ok) {
+    throw new Error(`Server answered ${response.status}`);
+  }
+
+  const data: ProductAverageSentiment[] = await response.json();
   return data;
 }

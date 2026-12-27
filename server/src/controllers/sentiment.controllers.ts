@@ -2,10 +2,12 @@ import { IncomingMessage, ServerResponse } from "node:http";
 import {
   sentimentLabels,
   positiveKeywords,
+  productAvgSentiment,
 } from "../repositories/sentiment.repo.js";
 import type {
   SentimentLabelData,
   PositiveKeywordData,
+  ProductAverageSentiment,
 } from "../models/sentiment.model.js";
 
 export async function getSentimentLabels(
@@ -24,6 +26,17 @@ export async function getPositiveKeywords(
   res: ServerResponse,
 ) {
   const results: PositiveKeywordData[] = await positiveKeywords();
+  res.writeHead(200, {
+    "content-type": "application/json; charset=utf-8",
+  });
+  res.end(JSON.stringify(results));
+}
+
+export async function getProductAvgSentiment(
+  req: IncomingMessage,
+  res: ServerResponse,
+) {
+  const results: ProductAverageSentiment[] = await productAvgSentiment();
   res.writeHead(200, {
     "content-type": "application/json; charset=utf-8",
   });
