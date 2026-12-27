@@ -4,6 +4,7 @@ import type {
   RevenueByCategory,
   RevenueByMonth,
   CustomerSegment,
+  BoughtTogetherResult,
 } from "../types/product.types";
 
 export async function fetchProducts(): Promise<Product[]> {
@@ -69,4 +70,18 @@ export async function fetchCustomerSegment(): Promise<CustomerSegment[]> {
 
   const results: CustomerSegment[] = await response.json();
   return results;
+}
+
+export async function fetchBoughtTogether(
+  productId: string | null,
+): Promise<BoughtTogetherResult[]> {
+  if (Number(productId) === 0) {
+    return [];
+  }
+  const response = await fetch(`api/bought-together?product_id=${productId}`);
+
+  if (!response.ok) throw new Error(`Server answered ${response.status}`);
+
+  const result: BoughtTogetherResult[] = await response.json();
+  return result;
 }

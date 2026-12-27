@@ -27,3 +27,16 @@ export interface CustomerSegment {
 }
 
 export type Segment = "VIP" | "Regular" | "Occasional";
+
+export interface BoughtTogetherResult {
+  ma_sp: number;
+  ten_sp: string | null;
+  pair_count: number;
+  confidence: number;
+  lift: number;
+}
+
+export interface SelectedProduct {
+  ma_sp: number;
+  ten_sp: string | null;
+}

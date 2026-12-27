@@ -35,3 +35,20 @@ export interface CustomerSegment {
 }
 
 export type Segment = "VIP" | "Regular" | "Occasional";
+
+export interface BoughtTogetherData extends RowDataPacket {
+  ma_sp: number;
+  ten_sp: string;
+  pair_count: number;
+  chosen_orders: number;
+  other_orders: number;
+  total_orders: number;
+}
+
+export interface BoughtTogetherResult {
+  ma_sp: number;
+  ten_sp: string;
+  pair_count: number;
+  confidence: number;
+  lift: number;
+}

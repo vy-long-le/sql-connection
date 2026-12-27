@@ -7,7 +7,7 @@ import {
   revenueByCategory,
   revenueByMonth,
 } from "../repositories/product.repository.js";
-import { customerSegment } from "../service/product.service.js";
+import { customerSegment, boughtTogether } from "../service/product.service.js";
 
 export async function getProducts(
   req: IncomingMessage,
@@ -84,6 +84,18 @@ export async function getCustomerSegment(
   res: ServerResponse,
 ) {
   const data = await customerSegment();
+  res.writeHead(200, {
+    "content-type": "application/json; charset=utf-8",
+  });
+  res.end(JSON.stringify(data));
+}
+
+export async function getBoughtTogether(
+  req: IncomingMessage,
+  res: ServerResponse,
+  productId: number,
+) {
+  const data = await boughtTogether(productId);
   res.writeHead(200, {
     "content-type": "application/json; charset=utf-8",
   });

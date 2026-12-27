@@ -7,7 +7,38 @@ import {
   getRevenueByCategory,
   getRevenueByMonth,
   getCustomerSegment,
+  getBoughtTogether,
 } from "../controllers/product.controller.js";
+
+function validateLimit(n: string | null): number | undefined {
+  if (n === null) {
+    return 10;
+  }
+
+  const limit = Number(n);
+
+  if (!Number.isSafeInteger(limit)) {
+    return;
+  }
+
+  if (limit < 1 || limit > 50) {
+    return;
+  }
+
+  return limit;
+}
+
+function validateProductId(n: string | null): number | undefined {
+  if (n === null) return;
+
+  const productId = Number(n);
+
+  if (!Number.isSafeInteger(productId)) return;
+
+  if (productId <= 0) return;
+
+  return productId;
+}
 
 export async function productRoutes(
   req: IncomingMessage,
@@ -65,23 +96,19 @@ export async function productRoutes(
     return true;
   }
 
+  if (req.method === "GET" && url.pathname === "/api/bought-together") {
+    const rawProductId = url.searchParams.get("product_id");
+    const productId = validateProductId(rawProductId);
+
+    if (!productId) {
+      res.writeHead(400);
+      res.end("Valid product_id required");
+      return true;
+    }
+
+    await getBoughtTogether(req, res, productId);
+    return true;
+  }
+
   return false;
-}
-
-function validateLimit(n: string | null): number | undefined {
-  if (n === null) {
-    return 10;
-  }
-
-  const limit = Number(n);
-
-  if (!Number.isSafeInteger(limit)) {
-    return;
-  }
-
-  if (limit < 1 || limit > 50) {
-    return;
-  }
-
-  return limit;
 }

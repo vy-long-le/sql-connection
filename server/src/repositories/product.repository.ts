@@ -5,6 +5,7 @@ import type {
   RevenueByCategory,
   RevenueByMonth,
   CustomerSegmentData,
+  BoughtTogetherData,
 } from "../models/product.model.js";
 
 export async function findAll(limit: number) {
@@ -127,6 +128,39 @@ export async function customerSegmentData() {
     GROUP BY hd.ma_kh
     ORDER BY tong_gia_mua DESC
     `);
+
+  return rows;
+}
+
+export async function boughtTogetherData(productId: number) {
+  const [rows] = await pool.query<BoughtTogetherData[]>(
+    {
+      sql: `
+        SELECT p.*,
+          (SELECT COUNT(DISTINCT ct.MaHD)
+            FROM chi_tiet_hoa_don ct JOIN hoa_don h ON h.ma_hd = ct.MaHD
+          WHERE ct.MaSP = :productId) AS chosen_orders,
+          (SELECT COUNT(DISTINCT ct.MaHD)
+            FROM chi_tiet_hoa_don ct JOIN hoa_don h ON h.ma_hd = ct.MaHD
+          WHERE ct.MaSP = p.ma_sp) AS other_orders,
+          (SELECT COUNT(*) FROM hoa_don) AS total_orders 
+        FROM (
+          SELECT ct2.MaSP AS ma_sp, sp.ten_sp, COUNT(DISTINCT ct1.MaHD) AS pair_count
+            FROM chi_tiet_hoa_don ct1
+            JOIN chi_tiet_hoa_don ct2 ON ct1.MaHD = ct2.MaHD AND ct1.MaSP <> ct2.MaSP
+            JOIN san_pham sp ON sp.ma_sp = ct2.MaSP
+            JOIN hoa_don h ON h.ma_hd = ct2.MaHD
+          WHERE ct1.MaSP = :productId
+          GROUP BY ct2.MaSP, sp.ten_sp
+          ORDER BY pair_count DESC
+          LIMIT 10
+          ) AS p
+        ORDER BY p.pair_count DESC
+        `,
+      namedPlaceholders: true,
+    },
+    { productId },
+  );
 
   return rows;
 }
