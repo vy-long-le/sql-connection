@@ -4,6 +4,7 @@ import type {
   PositiveKeywordData,
   ProductAverageSentiment,
   RatingSentimentData,
+  PositiveNegativeComment,
 } from "../models/sentiment.model.js";
 
 export async function sentimentLabels() {
@@ -71,6 +72,18 @@ export async function productRatingSentiment() {
       LEFT JOIN ss ON ss.ma_sp = sp.ma_sp
     ORDER BY sp.ma_sp
     LIMIT 20
+    `);
+
+  return rows;
+}
+
+export async function productPositiveNegativeComment() {
+  const [rows] = await pool.query<PositiveNegativeComment[]>(`
+    SELECT sp.ten_sp, pi.*
+      FROM product_insight pi
+      JOIN san_pham sp ON sp.ma_sp = pi.ma_sp
+    ORDER BY pi.positive_comment DESC
+    LIMIT 10
     `);
 
   return rows;

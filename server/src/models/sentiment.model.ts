@@ -22,3 +22,9 @@ export interface RatingSentimentData extends RowDataPacket {
   rating_score: number | null;
   sentiment_score: number | null;
 }
+
+export interface PositiveNegativeComment extends RowDataPacket {
+  ten_sp: string | null;
+  positive_comment: number | null;
+  negative_comment: number | null;
+}

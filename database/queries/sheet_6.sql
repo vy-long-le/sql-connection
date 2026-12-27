@@ -177,6 +177,12 @@ SELECT COUNT(*) AS insight_rows FROM product_insight;
 
 SELECT * FROM product_insight;
 
+SELECT sp.ten_sp, pi.*
+FROM product_insight pi
+  JOIN san_pham sp ON sp.ma_sp = pi.ma_sp
+ORDER BY pi.positive_comment DESC
+LIMIT 10;
+
 -- =====================================================================
 -- 12. Sinh dữ liệu Insight (Sheet B254-B269)
 --     Requirement: the sheet types one row by hand for iPhone 16: 4,200 positive, 210 negative, 0.87, 'Pin trâu', 'Giá cao'.

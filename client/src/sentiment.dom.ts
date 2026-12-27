@@ -25,6 +25,12 @@ const ratingSentimentCanvasEl = getElementById<HTMLCanvasElement>(
 const ratingSentimentStatusEl = getElementById<HTMLElement>(
   "rating-sentiment-status",
 );
+const positiveNegativeCommentCanvasEl = getElementById<HTMLCanvasElement>(
+  "chart-comment-split",
+);
+const positiveNegativeCommentStatusEl = getElementById<HTMLElement>(
+  "comment-split-status",
+);
 
 export const domMap = {
   "chart-sentiment-labels": sentimentLabelsChartEl,
@@ -37,4 +43,6 @@ export const domMap = {
   "best-worst-status": bestWorstStatusEl,
   "chart-rating-sentiment": ratingSentimentCanvasEl,
   "rating-sentiment-status": ratingSentimentStatusEl,
+  "chart-comment-split": positiveNegativeCommentCanvasEl,
+  "comment-split-status": positiveNegativeCommentStatusEl,
 } as const satisfies Record<string, HTMLElement>;
