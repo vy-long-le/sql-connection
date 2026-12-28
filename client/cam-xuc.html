@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cảm xúc khách hàng - TechStore AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/">Tech<span>Store</span> AI</a>
+        <nav class="nav">
+          <a href="/#thong-ke">Thống kê</a>
+          <a href="/cam-xuc.html" class="active" aria-current="page">Cảm xúc</a>
+          <a href="/#danh-sach-san-pham">Sản phẩm</a>
+          <a href="/#xu-huong">Xu hướng</a>
+          <a href="/#san-pham-ca-nhan-hoa">Gợi ý cho bạn</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container">
+        <h1>Khách đang nói gì?</h1>
+      </div>
+    </section>
+
+    <main class="container">
+      <section class="stats" aria-labelledby="cam-xuc">
+        <div class="section-head">
+          <h2 id="cam-xuc">Đánh giá và cảm xúc</h2>
+        </div>
+        <div class="chart-grid">
+          <article class="chart-card">
+            <div>
+              <h3>Khách nghĩ gì?</h3>
+              <p class="chart-sub">Bình luận tích cực, trung tính, tiêu cực</p>
+            </div>
+            <div class="chart-box chart-box-round">
+              <canvas id="chart-sentiment-labels" role="img" aria-label="Biểu đồ tỉ lệ cảm xúc bình luận"></canvas>
+            </div>
+            <p id="sentiment-labels-status" class="chart-status" role="status">Chưa có dữ liệu.</p>
+          </article>
+          <article class="chart-card">
+            <div>
+              <h3>Được khen về điều gì</h3>
+              <p class="chart-sub">Từ khóa tích cực xuất hiện nhiều nhất</p>
+            </div>
+            <div class="chart-box chart-box-round">
+              <canvas id="chart-praise-words" role="img" aria-label="Biểu đồ từ khóa được khen"></canvas>
+            </div>
+            <p id="praise-words-status" class="chart-status" role="status">Chưa có dữ liệu.</p>
+          </article>
+          <article class="chart-card">
+            <div>
+              <h3>Được yêu thích nhất</h3>
+              <p class="chart-sub">Xếp theo điểm cảm xúc trung bình</p>
+            </div>
+            <div class="chart-box chart-box-rank">
+              <canvas id="chart-top-sentiment" role="img" aria-label="Biểu đồ sản phẩm có cảm xúc tốt nhất"></canvas>
+            </div>
+            <p id="top-sentiment-status" class="chart-status" role="status">Chưa có dữ liệu.</p>
+          </article>
+          <article class="chart-card">
+            <div>
+              <h3>Tốt nhất và tệ nhất</h3>
+              <p class="chart-sub">10 món điểm cao, 5 món điểm thấp</p>
+            </div>
+            <div class="chart-box chart-box-rank">
+              <canvas id="chart-best-worst" role="img" aria-label="Biểu đồ sản phẩm tốt nhất và tệ nhất"></canvas>
+            </div>
+            <p id="best-worst-status" class="chart-status" role="status">Chưa có dữ liệu.</p>
+          </article>
+          <article class="chart-card chart-card-wide">
+            <div>
+              <h3>Khen và chê theo sản phẩm</h3>
+              <p class="chart-sub">Số bình luận tích cực và tiêu cực</p>
+            </div>
+            <div class="chart-box chart-box-wide">
+              <canvas id="chart-comment-split" role="img" aria-label="Biểu đồ bình luận khen chê theo sản phẩm"></canvas>
+            </div>
+            <p id="comment-split-status" class="chart-status" role="status">Chưa có dữ liệu.</p>
+          </article>
+          <article class="chart-card">
+            <div>
+              <h3>Sao và lời nói có khớp?</h3>
+              <p class="chart-sub">Điểm đánh giá so với điểm cảm xúc</p>
+            </div>
+            <div class="chart-box chart-box-square">
+              <canvas id="chart-rating-sentiment" role="img" aria-label="Biểu đồ phân tán đánh giá và cảm xúc"></canvas>
+            </div>
+            <p id="rating-sentiment-status" class="chart-status" role="status">Chưa có dữ liệu.</p>
+          </article>
+          <article class="chart-card">
+            <div>
+              <h3>Ba món dẫn đầu</h3>
+              <p class="chart-sub">So sánh trên năm tín hiệu</p>
+            </div>
+            <div class="chart-box chart-box-square">
+              <canvas id="chart-radar" role="img" aria-label="Biểu đồ radar ba sản phẩm dẫn đầu"></canvas>
+            </div>
+            <p id="radar-status" class="chart-status" role="status">Chưa có dữ liệu.</p>
+          </article>
+          <article class="chart-card chart-card-wide">
+            <div>
+              <h3>Điểm gợi ý</h3>
+              <p class="chart-sub">Lượt thích, lượt chia sẻ, và lượt xem (cỡ bong bóng)</p>
+            </div>
+            <div class="chart-box chart-box-wide">
+              <canvas id="chart-bubble" role="img" aria-label="Biểu đồ bong bóng điểm gợi ý"></canvas>
+            </div>
+            <p id="bubble-status" class="chart-status" role="status">Chưa có dữ liệu.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          &copy; 2026 TechStore AI. Dữ liệu từ cơ sở dữ liệu db_ban_hang_ai.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/sentiment.ts"></script>
+  </body>
+</html>

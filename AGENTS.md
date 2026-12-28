@@ -50,13 +50,14 @@ Only the owner commits and pushes. Never run `git commit` or `git push`, and nev
 ## Run
 
 1. `npm install` at the root.
-2. Copy `server/.env.example` to `server/.env` and fill it in.
-3. Development: `npm run dev:server` in one terminal, `npm run dev:client` in another. Open the address Vite prints.
-4. Production: `npm run build`, then `npm start`. The page is at http://localhost:3000.
+2. `npm run env:init` creates `server/.env` from the example if it is missing. Fill in your database password.
+3. `npm run db:reset` builds and seeds the database. **It deletes the existing `db_ban_hang_ai` first.**
+4. Development: `npm run dev:server` in one terminal, `npm run dev:client` in another. Open the address Vite prints.
+5. Production: `npm run build`, then `npm start`. The page is at http://localhost:3000.
 
 ## The one rule
 
-`database/01_schema.sql` drops the whole database. Ask the owner before running it.
+`database/schema.sql` drops the whole database, and so does `server/scripts/db-reset.mjs`, which runs it. Ask the owner before running either.
 
 ## Agent skills
 

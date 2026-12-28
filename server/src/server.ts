@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { join, normalize, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { productRoutes } from "./routes/product.route.js";
+import { sentimentRoutes } from "./routes/sentiment.routes.js";
 
 const PORT = 3000;
 const publicDir = fileURLToPath(new URL("../../client/dist", import.meta.url));
@@ -43,6 +44,7 @@ const server = http.createServer(
   async (req: IncomingMessage, res: ServerResponse) => {
     try {
       if (await productRoutes(req, res)) return;
+      if (await sentimentRoutes(req, res)) return;
       await serveStatic(req, res);
     } catch (err) {
       console.error(err);
