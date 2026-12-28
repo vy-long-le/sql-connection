@@ -28,3 +28,11 @@ export interface PositiveNegativeComment extends RowDataPacket {
   positive_comment: number | null;
   negative_comment: number | null;
 }
+
+export interface RecommendationScore extends RowDataPacket {
+  ten_sp: string | null;
+  total_like: number | null;
+  total_share: number | null;
+  total_view: number | null;
+  recommendation_score: number | null;
+}

@@ -31,6 +31,10 @@ const positiveNegativeCommentCanvasEl = getElementById<HTMLCanvasElement>(
 const positiveNegativeCommentStatusEl = getElementById<HTMLElement>(
   "comment-split-status",
 );
+const recommendationScoreCanvasEl =
+  getElementById<HTMLCanvasElement>("chart-bubble");
+const recommendationScoreStatusEl =
+  getElementById<HTMLElement>("bubble-status");
 
 export const domMap = {
   "chart-sentiment-labels": sentimentLabelsChartEl,
@@ -45,4 +49,6 @@ export const domMap = {
   "rating-sentiment-status": ratingSentimentStatusEl,
   "chart-comment-split": positiveNegativeCommentCanvasEl,
   "comment-split-status": positiveNegativeCommentStatusEl,
+  "chart-bubble": recommendationScoreCanvasEl,
+  "bubble-status": recommendationScoreStatusEl,
 } as const satisfies Record<string, HTMLElement>;

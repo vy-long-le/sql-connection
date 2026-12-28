@@ -5,6 +5,7 @@ import type {
   ProductAverageSentiment,
   RatingSentimentData,
   PositiveNegativeComment,
+  RecommendationScore,
 } from "../models/sentiment.model.js";
 
 export async function sentimentLabels() {
@@ -84,6 +85,47 @@ export async function productPositiveNegativeComment() {
       JOIN san_pham sp ON sp.ma_sp = pi.ma_sp
     ORDER BY pi.positive_comment DESC
     LIMIT 10
+    `);
+
+  return rows;
+}
+
+export async function recommendationScore() {
+  const [rows] = await pool.query<RecommendationScore[]>(`
+    WITH rating_summary AS (
+    SELECT ma_sp, AVG(so_sao) AS avg_rating FROM rating GROUP BY ma_sp
+),
+comment_summary AS (
+    SELECT c.ma_sp, AVG(cs.sentiment_score) AS avg_sentiment
+    FROM comment c JOIN comment_sentiment cs ON c.comment_id = cs.comment_id
+    GROUP BY c.ma_sp
+),
+like_summary  AS (SELECT ma_sp, COUNT(*) AS total_like  FROM product_like  GROUP BY ma_sp),
+share_summary AS (SELECT ma_sp, COUNT(*) AS total_share FROM product_share GROUP BY ma_sp),
+view_summary  AS (SELECT ma_sp, COUNT(*) AS total_view  FROM view_history  GROUP BY ma_sp),
+parts AS (
+    SELECT sp.ma_sp, sp.ten_sp,
+           COALESCE(r.avg_rating, 0)    AS avg_rating,
+           COALESCE(c.avg_sentiment, 0) AS avg_sentiment,
+           COALESCE(l.total_like, 0)    AS total_like,
+           COALESCE(sh.total_share, 0)  AS total_share,
+           COALESCE(v.total_view, 0)    AS total_view
+    FROM san_pham sp
+    LEFT JOIN rating_summary  r  ON sp.ma_sp = r.ma_sp
+    LEFT JOIN comment_summary c  ON sp.ma_sp = c.ma_sp
+    LEFT JOIN like_summary    l  ON sp.ma_sp = l.ma_sp
+    LEFT JOIN share_summary   sh ON sp.ma_sp = sh.ma_sp
+    LEFT JOIN view_summary    v  ON sp.ma_sp = v.ma_sp
+)
+SELECT ma_sp, ten_sp, avg_rating, avg_sentiment, total_like, total_share, total_view,
+       ROUND(100 * (  0.30 * avg_rating / 5
+                    + 0.25 * (avg_sentiment + 1) / 2
+                    + 0.15 * total_view  / NULLIF(MAX(total_view)  OVER (), 0)
+                    + 0.15 * total_like  / NULLIF(MAX(total_like)  OVER (), 0)
+                    + 0.15 * total_share / NULLIF(MAX(total_share) OVER (), 0)), 2) AS recommendation_score
+FROM parts
+ORDER BY recommendation_score DESC
+LIMIT 10
     `);
 
   return rows;

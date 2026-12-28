@@ -6,6 +6,7 @@ import {
   productAvgSentimentWorst,
   productRatingSentiment,
   productPositiveNegativeComment,
+  recommendationScore,
 } from "../repositories/sentiment.repo.js";
 import type {
   SentimentLabelData,
@@ -13,6 +14,7 @@ import type {
   ProductAverageSentiment,
   RatingSentimentData,
   PositiveNegativeComment,
+  RecommendationScore,
 } from "../models/sentiment.model.js";
 
 export async function getSentimentLabels(
@@ -76,6 +78,17 @@ export async function getProductPositiveNegativeComment(
 ) {
   const results: PositiveNegativeComment[] =
     await productPositiveNegativeComment();
+  res.writeHead(200, {
+    "content-type": "application/json; charset=utf-8",
+  });
+  res.end(JSON.stringify(results));
+}
+
+export async function getRecommendationScore(
+  req: IncomingMessage,
+  res: ServerResponse,
+) {
+  const results: RecommendationScore[] = await recommendationScore();
   res.writeHead(200, {
     "content-type": "application/json; charset=utf-8",
   });
