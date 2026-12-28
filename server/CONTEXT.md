@@ -10,9 +10,9 @@ A request that no route matches is served from `../client/dist`.
 
 ## Inputs
 - Working: the files of the one feature you are changing
-- Reference: [../database/01_schema.sql](../database/01_schema.sql) for table and column names
+- Reference: [../database/schema.sql](../database/schema.sql) for table and column names
 
-Do NOT load: `../database/02_seed.sql` or the practice queries.
+Do NOT load: `../database/seed.sql` or the practice queries.
 
 ## Process: add an endpoint
 1. Add the row type in `src/models/`.

@@ -1,13 +1,13 @@
 # database - schema, seed data and practice queries
 
-One job: hold the SQL that builds and explores `db_ban_hang_ai`. The app never reads these files. You run them in a SQL client.
+One job: hold the SQL that builds and explores `db_ban_hang_ai`. The app never reads these files. You run them in a SQL client, or `npm run db:reset` runs the first two.
 
 ## Run order
 
 | Order | File | What it changes |
 |---|---|---|
-| 1 | `01_schema.sql` | **Drops the whole database**, then creates the tables |
-| 2 | `02_seed.sql` | **Empties all tables**, then loads sample data, indexes and extra tables |
+| 1 | `schema.sql` | **Drops the whole database**, then creates the tables |
+| 2 | `seed.sql` | **Empties all tables**, then loads sample data, indexes and extra tables |
 | 3 | `queries/` | see below |
 
 ## Practice queries

@@ -74,6 +74,7 @@ export async function personalizedProducts(id: number) {
   return rows;
 }
 
+// Chart: "Sản phẩm bán chạy" (homepage). Query: database/queries/sheet_2.sql, search "-- 1. BEST SELLER"
 export async function bestSellerProducts(limit: number) {
   const [rows] = await pool.query<BestSeller[]>(
     `
@@ -132,6 +133,7 @@ export async function customerSegmentData() {
   return rows;
 }
 
+// Table: "Thường được mua cùng" (homepage). Query: database/queries/sheet_2.sql, search "-- 3b." (confidence and lift are calculated by the server)
 export async function boughtTogetherData(productId: number) {
   const [rows] = await pool.query<BoughtTogetherData[]>(
     {

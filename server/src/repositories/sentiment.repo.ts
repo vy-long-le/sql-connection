@@ -8,6 +8,7 @@ import type {
   RecommendationScore,
 } from "../models/sentiment.model.js";
 
+// Chart: "Khách nghĩ gì?" (doughnut). Query: database/queries/sheet_6.sql, search "-- 6c."
 export async function sentimentLabels() {
   const [rows] = await pool.query<SentimentLabelData[]>(`
     SELECT sentiment_label, COUNT(*) AS comments
@@ -19,6 +20,7 @@ export async function sentimentLabels() {
   return rows;
 }
 
+// Chart: "Được khen về điều gì" (polar area). Query: database/queries/sheet_6.sql, search "-- 9. AI tìm nguyên nhân"
 export async function positiveKeywords() {
   const [rows] = await pool.query<PositiveKeywordData[]>(`
     SELECT extracted_keyword, COUNT(*) AS frequency
@@ -31,6 +33,8 @@ export async function positiveKeywords() {
   return rows;
 }
 
+// Chart: "Được yêu thích nhất" (horizontal bar), and the top 10 of "Tốt nhất và tệ nhất".
+// Query: database/queries/sheet_6.sql, search "-- 8a"
 export async function productAvgSentiment() {
   const [rows] = await pool.query<ProductAverageSentiment[]>(`
     SELECT sp.ma_sp, sp.ten_sp, ROUND(AVG(cs.sentiment_score), 2) AS avg_sentiment, COUNT(*) AS comments
@@ -45,6 +49,7 @@ export async function productAvgSentiment() {
   return rows;
 }
 
+// Chart: "Tốt nhất và tệ nhất" (diverging bar), bottom 5. Query: database/queries/sheet_5.sql, search "-- 5b. Worst 5"
 export async function productAvgSentimentWorst() {
   const [rows] = await pool.query<ProductAverageSentiment[]>(`
     SELECT sp.ma_sp, sp.ten_sp, ROUND(AVG(cs.sentiment_score), 3) AS avg_sentiment, COUNT(*) AS so_comment
@@ -59,6 +64,7 @@ export async function productAvgSentimentWorst() {
   return rows;
 }
 
+// Chart: "Sao và lời nói có khớp?" (scatter). Query: database/queries/sheet_5.sql, search "-- 6a. Rating and sentiment"
 export async function productRatingSentiment() {
   const [rows] = await pool.query<RatingSentimentData[]>(`
     WITH rs AS (SELECT ma_sp, AVG(so_sao) AS rating_score FROM rating GROUP BY ma_sp),
@@ -78,6 +84,7 @@ export async function productRatingSentiment() {
   return rows;
 }
 
+// Chart: "Khen và chê theo sản phẩm" (stacked bar). Query: database/queries/sheet_6.sql, search "-- 11. Bảng AI Product Insight"
 export async function productPositiveNegativeComment() {
   const [rows] = await pool.query<PositiveNegativeComment[]>(`
     SELECT sp.ten_sp, pi.*
@@ -90,6 +97,7 @@ export async function productPositiveNegativeComment() {
   return rows;
 }
 
+// Chart: "Điểm gợi ý" (bubble) and "Ba món dẫn đầu" (radar). Query: database/queries/sheet_8.sql, search "-- 5b. The same idea"
 export async function recommendationScore() {
   const [rows] = await pool.query<RecommendationScore[]>(`
     WITH rating_summary AS (

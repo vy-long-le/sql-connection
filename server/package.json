@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "env:init": "node scripts/env-init.mjs",
+    "db:reset": "node --env-file=.env scripts/db-reset.mjs",
     "build": "tsc",
     "dev": "tsc && node --env-file=.env dist/server.js",
     "watch:build": "tsc --watch --preserveWatchOutput",

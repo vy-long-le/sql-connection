@@ -1,8 +1,8 @@
 -- =====================================================================
 -- AI RECOMMENDATION DEMO - DATA FOR YOUR SCHEMA  (MariaDB 10.4 / MySQL 8)
--- Run order:  1) 01_schema.sql   2) THIS FILE   3) queries/all_parts.sql
+-- Run order:  1) schema.sql   2) THIS FILE   3) queries/all_parts.sql
 -- Select all, Ctrl+Shift+Enter. Takes about 30-90 seconds (500,000 view rows).
--- Uses ONLY the tables/columns of 01_schema.sql, plus 5 new tables
+-- Uses ONLY the tables/columns of schema.sql, plus 5 new tables
 -- (wishlist, product_share, sentiment_keyword, comment_sentiment, product_insight).
 -- Random-looking values come from CRC32(), so every run gives the SAME data.
 -- =====================================================================
