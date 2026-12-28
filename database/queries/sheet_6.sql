@@ -177,6 +177,7 @@ SELECT COUNT(*) AS insight_rows FROM product_insight;
 
 SELECT * FROM product_insight;
 
+-- Query used by the website:
 SELECT sp.ten_sp, pi.*
 FROM product_insight pi
   JOIN san_pham sp ON sp.ma_sp = pi.ma_sp

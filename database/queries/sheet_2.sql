@@ -12,6 +12,15 @@ GROUP BY sp.ma_sp, sp.ten_sp
 ORDER BY tong_ban DESC
 LIMIT 10;
 
+-- Query used by the website (10 is the default limit):
+SELECT sp.ten_sp, SUM(ct.SoLuong) AS tong_ban
+FROM hoa_don hd
+JOIN chi_tiet_hoa_don ct ON ct.MaHD = hd.ma_hd
+JOIN san_pham sp ON sp.ma_sp = ct.MaSP
+GROUP BY sp.ma_sp, sp.ten_sp
+ORDER BY tong_ban DESC
+LIMIT 10;
+
 -- 2. TRENDING: 40% sales + 20% views + 20% likes + 10% shares + 10% comments
 --    (each signal is first divided by the best product's value, so all are on a 0..1 scale)
 WITH sales AS (SELECT MaSP AS ma_sp, SUM(SoLuong) AS v FROM chi_tiet_hoa_don GROUP BY MaSP),
@@ -54,6 +63,28 @@ WHERE a.MaSP = @ma_sp
 GROUP BY b.MaSP, sp.ten_sp
 ORDER BY frequency DESC
 LIMIT 10;
+
+-- Query used by the website (confidence and lift are calculated by the server):
+SELECT p.*,
+    (SELECT COUNT(DISTINCT ct.MaHD)
+        FROM chi_tiet_hoa_don ct JOIN hoa_don h ON h.ma_hd = ct.MaHD
+    WHERE ct.MaSP = @ma_sp) AS chosen_orders,
+    (SELECT COUNT(DISTINCT ct.MaHD)
+        FROM chi_tiet_hoa_don ct JOIN hoa_don h ON h.ma_hd = ct.MaHD
+    WHERE ct.MaSP = p.ma_sp) AS other_orders,
+    (SELECT COUNT(*) FROM hoa_don) AS total_orders 
+FROM (
+    SELECT ct2.MaSP AS ma_sp, sp.ten_sp, COUNT(DISTINCT ct1.MaHD) AS pair_count
+        FROM chi_tiet_hoa_don ct1
+        JOIN chi_tiet_hoa_don ct2 ON ct1.MaHD = ct2.MaHD AND ct1.MaSP <> ct2.MaSP
+        JOIN san_pham sp ON sp.ma_sp = ct2.MaSP
+        JOIN hoa_don h ON h.ma_hd = ct2.MaHD
+    WHERE ct1.MaSP = @ma_sp
+    GROUP BY ct2.MaSP, sp.ten_sp
+    ORDER BY pair_count DESC
+    LIMIT 10
+) AS p
+ORDER BY p.pair_count DESC;
 
 -- 4. CATEGORY RECOMMENDATION: the customer is looking at product @ma_sp, show the same category
 SET @ma_sp = 1;
