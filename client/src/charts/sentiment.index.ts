@@ -5,6 +5,7 @@ import { bestWorstChart } from "./best-worst";
 import { productRatingSentimentChart } from "./rating-sentiment";
 import { productPositiveNegativeCommentChart } from "./positive-negative-comment";
 import { recommendationScoreChart } from "./recommendation-score";
+import { fiveSignalsRadarChart } from "./five-signals";
 
 export const chartMap = {
   "sentiment-labels": sentimentLabelsChart,
@@ -14,6 +15,7 @@ export const chartMap = {
   "rating-sentiment": productRatingSentimentChart,
   "positive-negative-comment": productPositiveNegativeCommentChart,
   "recommendation-score": recommendationScoreChart,
+  "five-signals": fiveSignalsRadarChart,
 } as const satisfies Record<string, () => Promise<unknown>>;
 
 export function chartsInit() {

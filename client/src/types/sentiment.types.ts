@@ -32,5 +32,7 @@ export interface RecommendationScore {
   total_like: number | null;
   total_share: number | null;
   total_view: number | null;
+  avg_rating: number | null;
+  avg_sentiment: number | null;
   recommendation_score: number | null;
 }
